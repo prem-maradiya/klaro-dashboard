@@ -41,7 +41,7 @@
   <div class="wrap">
     <div class="brand"><div class="k">K</div><strong>Klaro</strong></div>
     <h1>Privacy Policy</h1>
-    <div class="meta">Last updated: 18 July 2026</div>
+    <div class="meta">Last updated: 3 December 2026</div>
 
     <p>
       Klaro is a personal expense tracker that reads your bank's transaction SMS
@@ -103,13 +103,19 @@
 
     <h2>3. Permissions and why they're needed</h2>
     <div class="card">
+      <p>
+        Before asking for any of these, Klaro shows a screen explaining what it reads
+        and why. You can choose <strong>Not now</strong> and add expenses yourself.
+      </p>
       <ul>
         <li><strong>SMS (read / receive):</strong> the core feature — to detect and
           parse bank transaction alerts as they arrive and when you run a catch-up
           scan. This is the only way Klaro can log spending automatically.</li>
         <li><strong>Contacts (optional):</strong> only to show a friendly name when a
-          payment is to or from someone in your contacts. Reads names locally; never
-          uploads your contacts.</li>
+          payment is to or from someone in your contacts. Your contact list is read on
+          your phone and never uploaded; when a payment matches a contact, that
+          person's saved name becomes the payee name of that one transaction and is
+          synced with it.</li>
         <li><strong>Notifications:</strong> to alert you when a new transaction is
           captured or a budget threshold is reached.</li>
       </ul>
@@ -124,6 +130,12 @@
       third party</strong> is ever involved, and your message text is never used for
       it.
     </p>
+    <p>
+      Payments that look like they went to a person are filed as Personal. If you
+      signed in with Google, Klaro compares payee names with the name on your
+      account so that money moved between your own accounts is filed as a Transfer
+      and not counted as spending. This happens on your phone.
+    </p>
 
     <h2>5. What Klaro never does</h2>
     <ul>
@@ -132,21 +144,29 @@
       <li>No selling or renting of your data — ever.</li>
       <li>No advertising networks and no third-party analytics or tracking SDKs.</li>
     </ul>
+    <p>
+      <strong>Error reports:</strong> if the app or server hits an unexpected error, a
+      technical report (error type, the app screen or server route, device model)
+      may be sent to our error-monitoring provider, Sentry, so the bug can be fixed.
+      These reports never include your transactions, message text, contacts or
+      account details.
+    </p>
 
     <h2>6. Your control</h2>
     <p>
       You can delete any transaction inside the app, revoke the SMS or Contacts
       permission at any time in your device settings, or uninstall Klaro to remove
-      all on-device data. If you use a backend, you control that server and can clear
-      it directly.
+      all on-device data. To remove everything stored on Klaro's server too, delete
+      your account in the app (Settings → Danger zone → Delete account).
     </p>
 
     <h2>7. Your account</h2>
     <p>
       Klaro uses an account (email + password, or Google sign-in) so your data is
       private to you and available across your phone and the web dashboard. We store
-      your email, an encrypted authentication record, and the cleaned transactions
-      you sync (section 2) — nothing more. You can delete your account and all data
+      your email, an encrypted authentication record, your name if you sign in with
+      Google (as shown on your Google profile), and the cleaned transactions you sync
+      (section 2) — nothing more. You can delete your account and all data
       at any time; see the <a href="/data-deletion.html">Data Deletion</a> page.
     </p>
 
