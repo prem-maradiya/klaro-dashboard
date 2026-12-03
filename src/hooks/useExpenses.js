@@ -21,12 +21,17 @@ const prevOf = ({ year, month }) =>
 // offline fallback already used, so the demo exercises the real dashboard
 // rather than a separate mock of it.
 export function useExpenses({ demo = false } = {}) {
-  const [expenses, setExpenses] = useState([]);
-  const [months, setMonths] = useState([]); // [{year, month}] newest first
+  // Demo data is known up front, so demo mode starts in its final state
+  // instead of setting it from an effect (which would render twice). The
+  // caller keys <App> by mode, so `demo` never changes for one instance.
+  const [expenses, setExpenses] = useState(() => (demo ? DEMO_EXPENSES : []));
+  const [months, setMonths] = useState(() =>
+    demo ? getAvailableMonths(DEMO_EXPENSES) : []
+  ); // [{year, month}] newest first
   const [picked, setPicked] = useState(null); // user-chosen {year, month} or null
-  const [selected, setSelected] = useState(null);
-  const [source, setSource] = useState("loading"); // 'live' | 'demo' | 'loading'
-  const [loading, setLoading] = useState(true);
+  const [loadedSelected, setSelected] = useState(null);
+  const [source, setSource] = useState(demo ? "demo" : "loading"); // 'live' | 'demo' | 'loading'
+  const [loading, setLoading] = useState(!demo);
   const [error, setError] = useState(null);
   const [tick, setTick] = useState(0);
 
@@ -37,16 +42,7 @@ export function useExpenses({ demo = false } = {}) {
     // with, and the whole point is to show the dashboard to someone who has not
     // signed up. Mutations below are already gated on source === "live", so
     // edits made while exploring stay local to the browser tab.
-    if (demo) {
-      const available = getAvailableMonths(DEMO_EXPENSES);
-      setExpenses(DEMO_EXPENSES);
-      setMonths(available);
-      setSelected(picked || available[0] || null);
-      setSource("demo");
-      setError(null);
-      setLoading(false);
-      return;
-    }
+    if (demo) return;
 
     let cancelled = false;
     (async () => {
@@ -151,6 +147,9 @@ export function useExpenses({ demo = false } = {}) {
     },
     [source]
   );
+
+  // In demo mode the selected month is simply the picked one (or the newest).
+  const selected = demo ? picked || months[0] || null : loadedSelected;
 
   return {
     expenses,

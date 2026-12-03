@@ -80,8 +80,17 @@ export default function BudgetsCard({ monthKey, source }) {
   }, [monthKey]);
 
   useEffect(() => {
-    if (source === "live" && monthKey) refresh();
-  }, [source, monthKey, refresh]);
+    if (source !== "live" || !monthKey) return;
+    let cancelled = false;
+    api
+      .budgetsStatus(monthKey)
+      .then((data) => !cancelled && setRows(data.budgets || []))
+      .catch(() => !cancelled && setRows(null));
+    // A slow response for the previous month must not overwrite this one.
+    return () => {
+      cancelled = true;
+    };
+  }, [source, monthKey]);
 
   if (source !== "live" || rows === null) return null;
 

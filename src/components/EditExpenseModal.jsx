@@ -6,18 +6,23 @@ import { ALL_CATEGORIES, formatDateTime, formatINR } from "../lib/format";
 // Edit any transaction from the web: rename, recategorize, or delete.
 // Saving PATCHes the backend, which also learns the rename/category so
 // future SMS auto-apply the correction (same engine the phone app uses).
-export default function EditExpenseModal({ expense, onClose, onSave, onDelete }) {
-  const [merchant, setMerchant] = useState("");
-  const [category, setCategory] = useState("Other");
+const categoryOf = (e) =>
+  e && ALL_CATEGORIES.includes(e.category) ? e.category : "Other";
 
-  useEffect(() => {
+export default function EditExpenseModal({ expense, onClose, onSave, onDelete }) {
+  const [merchant, setMerchant] = useState(expense?.merchant || "");
+  const [category, setCategory] = useState(categoryOf(expense));
+  const [shown, setShown] = useState(expense);
+
+  // A different expense was opened: reset the form to it. Done during render
+  // (React's "adjust state when a prop changes" pattern), not in an effect.
+  if (expense !== shown) {
+    setShown(expense);
     if (expense) {
       setMerchant(expense.merchant || "");
-      setCategory(
-        ALL_CATEGORIES.includes(expense.category) ? expense.category : "Other"
-      );
+      setCategory(categoryOf(expense));
     }
-  }, [expense]);
+  }
 
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();

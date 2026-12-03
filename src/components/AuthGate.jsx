@@ -52,10 +52,10 @@ export default function AuthGate() {
     );
   }
 
-  if (session) return <App />;
+  if (session) return <App key="live" />;
 
   // Demo is checked before the login form so that "#demo" wins on a cold load.
-  if (demo) return <App demo onExitDemo={exitDemo} />;
+  if (demo) return <App key="demo" demo onExitDemo={exitDemo} />;
 
   return showLogin ? (
     <Login onBack={() => setShowLogin(false)} />
